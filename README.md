@@ -9,8 +9,7 @@ Ogni [release](../../releases/latest) contiene i file aggiornati; i link diretti
 | Dispositivo | File |
 |---|---|
 | Fire TV / Android TV | [`wireguard-tv.apk`](https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv.apk) |
-| Fire TV Stick 4K Select (**Vega OS**) | [`wireguard-tv-armv7.vpkg`](https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv-armv7.vpkg) |
-| Altri modelli con Vega OS | `wireguard-tv-aarch64.vpkg`, `wireguard-tv-x86_64.vpkg` |
+| Fire TV con **Vega OS** (es. Fire TV Stick 4K Select) | [`wireguard-tv-armv7.vpkg`](https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv-armv7.vpkg) |
 
 Se la Fire TV ti fa installare app da Downloader usa l'APK; se non permette APK usa il `.vpkg`.
 
