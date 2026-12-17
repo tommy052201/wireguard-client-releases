@@ -1,58 +1,34 @@
-# WireGuard TV — release
+# WireGuard TV — Download
 
-Pacchetti di **WireGuard TV**, client WireGuard ottimizzato per Amazon Fire TV e Android TV:
-APK per Fire OS / Android TV e `.vpkg` per le Fire TV con **Vega OS** (es. Fire TV Stick 4K Select).
-Questo repo contiene solo le release: il codice sorgente è privato.
+Client WireGuard per Fire TV e Android TV. Questo repo contiene solo i file da scaricare: il codice è privato.
 
-## Installazione su Fire TV con Downloader
+## Quale file scaricare
 
-1. Installa l'app **Downloader** (AFTVnews) dall'Amazon Appstore.
-2. Aprila e inserisci il codice:
+Ogni [release](../../releases/latest) contiene i file aggiornati; i link diretti puntano sempre all'ultima versione.
 
-   ## `9618861`
+| Dispositivo | File |
+|---|---|
+| Fire TV / Android TV | [`wireguard-tv.apk`](https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv.apk) |
+| Fire TV Stick 4K Select (**Vega OS**) | [`wireguard-tv-armv7.vpkg`](https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv-armv7.vpkg) |
+| Altri modelli con Vega OS | `wireguard-tv-aarch64.vpkg`, `wireguard-tv-x86_64.vpkg` |
 
-3. Conferma l'installazione. La prima volta Fire OS chiede di consentire
-   *Installa app sconosciute* per Downloader.
+Se la Fire TV ti fa installare app da Downloader usa l'APK; se non permette APK usa il `.vpkg`.
 
-Il codice scarica sempre l'ultima versione.
+## Installare su Fire TV / Android TV (APK)
 
-## Link diretto
+1. Installa **Downloader** dall'Amazon Appstore.
+2. Aprilo e inserisci il codice **`9618861`** (scarica sempre l'ultima versione).
+3. Conferma. La prima volta Fire OS chiede di consentire *Installa app sconosciute* a Downloader.
 
-https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv.apk
+Gli aggiornamenti successivi si installano dall'app (pulsante **Aggiorna** o *Impostazioni → Cerca aggiornamenti*).
 
-## Aggiornamenti
+## Installare su Fire TV con Vega OS (.vpkg)
 
-L'app controlla da sola le nuove release e mostra il pulsante **Aggiorna**
-(oppure *Impostazioni → Cerca aggiornamenti*).
+Vega non usa APK né Downloader: il `.vpkg` si installa dal PC con **[Vega Sideloader](https://github.com/tommy052201/vega-sideloader-releases)** (app Windows, prepara da sola tutto il necessario).
 
-## Fire TV con Vega OS (es. Fire TV Stick 4K Select)
-
-Le Fire TV con Vega OS non installano APK né usano Downloader: serve un pacchetto `.vpkg`, installato dal PC.
-L'app è la stessa (schermate, logo, QR per importare dal telefono), con alcune funzioni in meno perché Vega non le
-permette: avvio automatico all'accensione, esclusione di app dalla VPN, controllo da ADB e aggiornamento dall'app.
-
-Pacchetti (ultima release):
-
-- Fire TV Stick 4K Select: https://github.com/tommy052201/wireguard-client-releases/releases/latest/download/wireguard-tv-armv7.vpkg
-- `wireguard-tv-aarch64.vpkg` e `wireguard-tv-x86_64.vpkg` per gli altri modelli Vega
-
-### Installazione e aggiornamento da Windows
-
-1. Sulla TV: *Impostazioni → La mia Fire TV → Opzioni sviluppatore*: attiva **Developer Mode** e imposta
-   **Connection Mode = TCP/IP**.
-2. Sul PC servono WSL (Ubuntu) con il **Vega SDK** installato (`~/vega`).
-   La prima volta: `vega devmode login` e `vega devmode enable-device <codice mostrato dalla TV>`.
-3. Scarica [`install-vega.ps1`](install-vega.ps1) ed esegui in PowerShell:
-
-   ```powershell
-   .\install-vega.ps1 -TvIp 192.168.1.37 -Launch
-   ```
-
-   Lo script scarica l'ultima versione e la installa. Per **aggiornare** si riesegue lo stesso comando: i tunnel
-   salvati restano. Con `-Path file.vpkg` usa un pacchetto già scaricato.
+1. Sulla TV: *Impostazioni → La mia Fire TV → Opzioni sviluppatore* → **Developer Mode** acceso e **Connection Mode = TCP/IP**.
+2. Sul PC installa Vega Sideloader dalla sua pagina e aprilo.
+3. Scegli la tua Fire TV, incolla il link del `.vpkg` qui sopra (oppure scegli il file scaricato) e premi **Installa**.
 4. Al primo avvio la TV chiede il consenso *aggiungere VPN*: accettalo.
 
-Su Mac/Linux: `vega device install-app --packagePath wireguard-tv-armv7.vpkg --device <ip-tv>:5555`.
-
-> Se il link dei `.vpkg` risponde 404, l'ultima release è stata pubblicata prima del supporto Vega: attendi la
-> prossima build.
+Per aggiornare ripeti il passo 3 con il `.vpkg` nuovo: i tunnel salvati restano. Su Vega l'app non si aggiorna da sola e mancano alcune funzioni che il sistema non permette (avvio automatico all'accensione, esclusione di app dalla VPN, controllo da ADB).
